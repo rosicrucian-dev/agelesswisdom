@@ -83,12 +83,15 @@ export async function generateMetadata({
     .concat("School of Ageless Wisdom")
     .filter(Boolean)
     .join(" · ");
+  // A book of Case's (`book`) is not a part of the School: say whose
+  // book it is, and which edition.
+  const from = lesson.section.book
+    ? `${unit ?? name} of Paul Foster Case's ${lesson.section.label}${
+        lesson.section.description ? ` (${lesson.section.description})` : ""
+      }:`
+    : `${place} of Paul Foster Case's School of Ageless Wisdom:`;
   const description =
-    lesson.description ??
-    describe(
-      `${place} of Paul Foster Case's School of Ageless Wisdom:`,
-      lessonOpening(section, lessonId),
-    );
+    lesson.description ?? describe(from, lessonOpening(section, lessonId));
   const url = localePath(locale, `${lessonUrl(lesson.section, lesson)}/`);
   return {
     title,
@@ -199,7 +202,12 @@ export default async function Page({
               ) : (
                 <NextPageLink
                   title={t(locale, "end.title")}
-                  description={t(locale, "end.description")}
+                  description={t(
+                    locale,
+                    lesson.section.book
+                      ? "end.bookDescription"
+                      : "end.description",
+                  )}
                   href="/"
                 />
               )}

@@ -57,7 +57,9 @@ public in the run history.
 content/
   curriculum/<locale>.json   sections and lessons: ids, order, titles
   books/                     the books repository (a git submodule): the
-                             English text of the School's lessons, under books/<work>/<edition>/
+                             English text of the School's lessons, and of
+                             the True and Invisible Rosicrucian Order,
+                             under books/<work>/<edition>/
                              (src/data/book-sources.ts says which section
                              is which); its mdx.mjs, plugins/ and print/
   lessons/<locale>/<section>/<NN-lesson>.mdx   the lesson text this site
@@ -136,8 +138,11 @@ for their content (`hermetic-alchemy`).
 
 Section fields: `label` (full name, shown in the sidebar and overview),
 `shortLabel` (breadcrumb and lesson eyebrow), `unitLabel` (the noun used for
-numbering, "Lesson"), `additional` (material published separately, filed
-under its own folder in the download zip), `hidden` (built but not listed).
+numbering, "Lesson"), `additional` (material published separately, left
+out of the School's download zip), `book` (a book of Case's in lessons,
+such as the 1927 True and Invisible Rosicrucian Order: listed under Books
+on the overview, left out of the School's counts, its prev/next kept within
+itself), `hidden` (built but not listed).
 Lesson fields: `id`, `title`, optional `description`, `unitLabel`, and
 `unnumbered` for standalone pieces.
 

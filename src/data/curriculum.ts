@@ -204,9 +204,11 @@ export function getLesson(
   // weekly reading order across the whole curriculum. Hidden sections are
   // excluded from the chain (so visible lessons never link into them) —
   // except the current lesson's own section, so that navigation still works
-  // when reading a hidden section directly.
+  // when reading a hidden section directly. A book is a chain of its own:
+  // the School's last lesson does not lead into it, nor it into the next.
   const flattened = sectionsFor(locale)
     .filter((s) => !s.hidden || s.id === section.id)
+    .filter((s) => (s.book ? s.id === section.id : !section.book))
     .flatMap((section) =>
       section.lessons.map((lesson) => ({ lesson, section })),
     );

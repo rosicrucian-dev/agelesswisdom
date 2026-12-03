@@ -472,5 +472,25 @@
         "title": "Cosmic Consciousness"
       }
     ]
+  },
+  {
+    "id": "true-and-invisible-rosicrucian-order",
+    "label": "The True and Invisible Rosicrucian Order",
+    "shortLabel": "True and Invisible",
+    "description": "Original Edition, 1927",
+    "unitLabel": "Lesson",
+    "additional": true,
+    "book": true,
+    "lessons": [
+      {
+        "id": "lesson-1"
+      },
+      {
+        "id": "lesson-2"
+      },
+      {
+        "id": "lesson-3"
+      }
+    ]
   }
 ]

@@ -120,6 +120,12 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     EditorNote: ({ children }: { children?: ReactNode }) => (
       <p className="editor-note">{children}</p>
     ),
+    // The same within a line: a sign or figure the copy lacks, marked where
+    // it stood ("Fire [sign]"). First used by the True and Invisible
+    // Rosicrucian Order; the books repository's README lists it.
+    EditorGap: ({ children }: { children?: ReactNode }) => (
+      <span className="editor-note">{children}</span>
+    ),
     // Source attribution for a quotation. Placed AFTER the blockquote (HTML5
     // keeps the citation outside <blockquote>) as a muted, right-aligned
     // em-dash line. Bound to the quote so it never breaks onto the next page in

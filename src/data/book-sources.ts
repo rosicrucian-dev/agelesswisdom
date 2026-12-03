@@ -29,4 +29,10 @@ export const BOOK_SOURCES: Readonly<Record<string, BookSource>> = {
   "section-first": school("section-first"),
   "section-second": school("section-second"),
   "hermetic-alchemy": school("hermetic-alchemy"),
+  // A book of Case's own, not a part of the School (`book` in the
+  // curriculum): the first edition of 1927, in three lessons.
+  "true-and-invisible-rosicrucian-order": {
+    work: "true-and-invisible-rosicrucian-order",
+    edition: "1927",
+  },
 };

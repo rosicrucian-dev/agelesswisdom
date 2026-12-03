@@ -36,9 +36,9 @@
       "count": 80
     },
     {
-      "id": "/section-b/bondage",
-      "phrase": 20,
-      "count": 59
+      "id": "/true-and-invisible-rosicrucian-order/lesson-3",
+      "phrase": 18,
+      "count": 140
     },
     {
       "id": "/section-a/an-outline-of-the-qabalah",
@@ -46,9 +46,9 @@
       "count": 106
     },
     {
-      "id": "/section-b/regeneration",
-      "phrase": 16,
-      "count": 60
+      "id": "/section-b/bondage",
+      "phrase": 20,
+      "count": 59
     }
   ],
   "\"the life power\"": [
@@ -98,9 +98,9 @@
       "count": 56
     },
     {
-      "id": "/section-b/regeneration",
-      "phrase": 16,
-      "count": 58
+      "id": "/true-and-invisible-rosicrucian-order/lesson-3",
+      "phrase": 18,
+      "count": 128
     }
   ],
   "tree of life": [
@@ -108,6 +108,16 @@
       "id": "/section-a/the-tree-of-life",
       "phrase": 12,
       "count": 51
+    },
+    {
+      "id": "/true-and-invisible-rosicrucian-order/lesson-2",
+      "phrase": 9,
+      "count": 27
+    },
+    {
+      "id": "/true-and-invisible-rosicrucian-order/lesson-3",
+      "phrase": 11,
+      "count": 82
     },
     {
       "id": "/section-d/the-great-arcanum",
@@ -143,16 +153,6 @@
       "id": "/section-a/correlation-of-sound-and-color",
       "phrase": 3,
       "count": 19
-    },
-    {
-      "id": "/section-c/the-true-creative-self",
-      "phrase": 3,
-      "count": 26
-    },
-    {
-      "id": "/section-c/practice-of-concentration",
-      "phrase": 3,
-      "count": 12
     }
   ],
   "tarot": [
@@ -167,9 +167,19 @@
       "count": 8
     },
     {
+      "id": "/true-and-invisible-rosicrucian-order/lesson-2",
+      "phrase": 20,
+      "count": 20
+    },
+    {
       "id": "/hermetic-alchemy/the-alchemical-process-4",
       "phrase": 22,
       "count": 22
+    },
+    {
+      "id": "/true-and-invisible-rosicrucian-order/lesson-3",
+      "phrase": 34,
+      "count": 34
     },
     {
       "id": "/hermetic-alchemy/the-alchemical-process-2",
@@ -195,16 +205,6 @@
       "id": "/hermetic-alchemy/the-three-principles",
       "phrase": 17,
       "count": 17
-    },
-    {
-      "id": "/section-c/evolution-of-homo-spiritualis",
-      "phrase": 14,
-      "count": 14
-    },
-    {
-      "id": "/hermetic-alchemy/the-alchemical-process-3",
-      "phrase": 16,
-      "count": 16
     }
   ],
   "key 0": [
@@ -353,12 +353,12 @@
       "count": 6
     },
     {
-      "id": "/section-d/the-magical-altar",
-      "phrase": 4,
-      "count": 4
+      "id": "/true-and-invisible-rosicrucian-order/lesson-3",
+      "phrase": 8,
+      "count": 8
     },
     {
-      "id": "/section-c/watchful-introspection",
+      "id": "/section-d/the-magical-altar",
       "phrase": 4,
       "count": 4
     }
@@ -390,7 +390,17 @@
       "count": 9
     },
     {
+      "id": "/true-and-invisible-rosicrucian-order/lesson-3",
+      "phrase": 9,
+      "count": 9
+    },
+    {
       "id": "/section-d/the-great-arcanum",
+      "phrase": 2,
+      "count": 2
+    },
+    {
+      "id": "/true-and-invisible-rosicrucian-order/lesson-2",
       "phrase": 2,
       "count": 2
     },
@@ -401,16 +411,6 @@
     },
     {
       "id": "/section-c/mastership",
-      "phrase": 2,
-      "count": 2
-    },
-    {
-      "id": "/section-c/evolution-of-homo-spiritualis",
-      "phrase": 2,
-      "count": 2
-    },
-    {
-      "id": "/section-c/the-true-creative-self",
       "phrase": 2,
       "count": 2
     }
@@ -426,6 +426,11 @@
       "id": "/section-a/correlation-of-sound-and-color",
       "phrase": 83,
       "count": 83
+    },
+    {
+      "id": "/true-and-invisible-rosicrucian-order/lesson-3",
+      "phrase": 37,
+      "count": 37
     },
     {
       "id": "/section-d/magical-instruments-and-vestments",
@@ -458,11 +463,6 @@
       "count": 10
     },
     {
-      "id": "/section-first/discrimination",
-      "phrase": 7,
-      "count": 7
-    },
-    {
       "id": "/section-c/evolution-of-homo-spiritualis",
       "phrase": 9,
       "count": 9
@@ -490,6 +490,11 @@
       "id": "/section-second/tableau-20",
       "phrase": 17,
       "count": 17
+    },
+    {
+      "id": "/true-and-invisible-rosicrucian-order/lesson-1",
+      "phrase": 14,
+      "count": 14
     },
     {
       "id": "/section-first/reversal",
@@ -522,19 +527,14 @@
       "count": 10
     },
     {
-      "id": "/section-second/tableau-16",
-      "phrase": 9,
-      "count": 9
-    },
-    {
       "id": "/section-a/five-phases-of-life-expression",
       "phrase": 11,
       "count": 11
     },
     {
-      "id": "/section-second/the-hidden-force",
-      "phrase": 8,
-      "count": 8
+      "id": "/section-second/tableau-16",
+      "phrase": 9,
+      "count": 9
     }
   ],
   "\"first matter\"": [

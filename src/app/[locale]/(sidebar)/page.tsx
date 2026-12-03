@@ -77,7 +77,11 @@ export default async function Page({
 }) {
   const locale = toLocale((await params).locale);
   const Intro = await getPageContent(locale, "home-intro");
-  const sections = getSections(locale);
+  const all = getSections(locale);
+  // The School is what the overview counts and lists first; a book of
+  // Case's in lessons (`book`) is listed beside it, under Books.
+  const sections = all.filter((s) => !s.book);
+  const books = all.filter((s) => s.book);
   const lessonCount = sections.reduce(
     (n, s) =>
       n + s.lessons.filter((l) => unitLabelOf(s, l) !== "Supplement").length,
@@ -170,15 +174,50 @@ export default async function Page({
                     ))}
                   </ul>
                 </div>
+                {books.length > 0 && (
+                  <div>
+                    <p className="text-xs/5 font-medium tracking-wide text-gray-400 uppercase dark:text-gray-500">
+                      {t(locale, "overview.booksTitle")}
+                    </p>
+                    <ul className="mt-2 space-y-1.5">
+                      {books.map((book) => (
+                        <li key={book.id}>
+                          <a
+                            href={`#${sectionUrlSlug(book)}`}
+                            className="text-sm/6 text-gray-700 underline-offset-2 hover:text-gray-950 hover:underline dark:text-gray-300 dark:hover:text-white"
+                          >
+                            {book.label}
+                          </a>
+                          {book.description && (
+                            <span className="block text-xs/5 text-gray-500 dark:text-gray-400">
+                              {book.description}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </nav>
             </div>
 
             <div className="grid grid-cols-1 gap-y-16 pb-10 sm:px-4">
-              {sections.map((section) => (
+              {[...sections, ...books].map((section) => (
                 <PageSection
                   key={section.id}
                   id={sectionUrlSlug(section)}
-                  title={section.label}
+                  title={
+                    section.book && section.description ? (
+                      <>
+                        {section.label}
+                        <span className="block font-normal text-gray-500 dark:text-gray-400">
+                          {section.description}
+                        </span>
+                      </>
+                    ) : (
+                      section.label
+                    )
+                  }
                 >
                   <div className="max-w-2xl">
                     <ol className="space-y-4">

@@ -51,6 +51,14 @@ export type Section = {
    * (scripts/print/bundles.ts). Structural (read from English only).
    */
   additional?: boolean;
+  /**
+   * A book of Case's in lessons rather than a part of the School (The True
+   * and Invisible Rosicrucian Order). Read and navigated like a section,
+   * but listed under Books on the overview, its lessons left out of the
+   * School's counts, and its prev/next kept within its own lessons.
+   * Structural (read from English only).
+   */
+  book?: boolean;
   lessons: Lesson[];
 };
 
