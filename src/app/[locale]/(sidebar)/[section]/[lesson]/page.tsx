@@ -17,6 +17,7 @@ import {
   getLessonContent,
   lessonContentLocale,
   lessonDiskPath,
+  lessonTitleParts,
   lessonUnitPosition,
   lessonUrl,
   numberedLessonTitle,
@@ -25,6 +26,7 @@ import {
 } from "@/data/curriculum";
 import { DEFAULT_LOCALE, toLocale } from "@/lib/locales";
 import { t, tf } from "@/lib/messages";
+import { describe, lessonOpening, localePath, OG_IMAGES } from "@/lib/seo";
 import { BASE_PATH } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -69,14 +71,30 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; section: string; lesson: string }>;
 }): Promise<Metadata> {
-  const { locale, section, lesson: lessonId } = await params;
-  const lesson = getLesson(toLocale(locale), section, lessonId);
-
+  const { locale: raw, section, lesson: lessonId } = await params;
+  const locale = toLocale(raw);
+  const lesson = getLesson(locale, section, lessonId);
+  if (!lesson) return { title: t(locale, "meta.siteTitle") };
+  // The lesson's name first, then where it sits: numbers restart in each
+  // section, so "Lesson 3" alone names six lessons.
+  const { unit, title: name } = lessonTitleParts(lesson.section, lesson);
+  const place = [lesson.section.label, unit].filter(Boolean).join(", ");
+  const title = [name ?? unit, name && unit ? place : lesson.section.label]
+    .concat("School of Ageless Wisdom")
+    .filter(Boolean)
+    .join(" · ");
+  const description =
+    lesson.description ??
+    describe(
+      `${place} of Paul Foster Case's School of Ageless Wisdom:`,
+      lessonOpening(section, lessonId),
+    );
+  const url = localePath(locale, `${lessonUrl(lesson.section, lesson)}/`);
   return {
-    title: lesson
-      ? `${numberedLessonTitle(lesson.section, lesson)} - ${t(toLocale(locale), "meta.siteTitle")}`
-      : t(toLocale(locale), "meta.siteTitle"),
-    description: lesson?.description,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, images: OG_IMAGES },
   };
 }
 

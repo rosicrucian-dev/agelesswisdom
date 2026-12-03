@@ -14,7 +14,9 @@ export const dynamic = "force-static";
 const staticRoutes = ["/", "/about/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  // No lastModified: the only date to hand is the build's, which would
+  // mark every page changed on every deploy and teach a crawler to ignore
+  // the field (botatoolbox omits it for the same reason).
 
   // Each logical page exists once per RELEASED locale: English
   // unprefixed (the build's /en/ tree is hoisted to the root by
@@ -34,7 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
     return RELEASED_LOCALES.map((locale) => ({
       url: url(locale, path),
-      lastModified,
       alternates,
     }));
   }

@@ -7,14 +7,32 @@ import {
   RELEASED_LOCALES,
   toLocale,
   TRANSLATION_LOCALES,
+  UNRELEASED_LOCALES,
 } from "@/lib/locales";
 import { BASE_PATH } from "@/lib/site";
 import { clsx } from "clsx";
+import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type React from "react";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
+}
+
+// AN UNRELEASED LOCALE IS NOINDEX (3 December 2026), as botatoolbox's.
+// It is built and served for a translator to preview, so a crawler can
+// reach it too, and until a translation lands every page of it is the
+// English lesson again under /de/, marked German: a duplicate of the
+// whole site in the wrong language. Releasing the locale lifts this.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  return UNRELEASED_LOCALES.includes(locale)
+    ? { robots: { index: false, follow: true } }
+    : {};
 }
 
 // Static export: only the locales above exist. Without this, dev would

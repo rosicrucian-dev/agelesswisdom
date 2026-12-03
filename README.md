@@ -151,6 +151,24 @@ at the old paths after every build. Entries there are permanent.
 One Section D lesson is intentionally absent from the manifest and the lesson
 files. The note at the top of `src/data/curriculum.ts` explains; do not add it.
 
+## Search engines
+
+What a crawler is told (3 December 2026; the same rules as botatoolbox):
+
+- **Every page declares its canonical URL** in its `generateMetadata`;
+  `test/seo.test.ts` fails if one does not.
+- **Every page has its own description.** A lesson's is built by
+  `describe` and `lessonOpening` in `src/lib/seo.ts`: its section and
+  number, Paul Foster Case, and the lesson's own first paragraph (headings
+  and epigraphs passed over). Its title leads with the lesson's name, then
+  the section and number, since lesson numbers restart in each section.
+- **A page that sets its own `openGraph` names the site image**
+  (`OG_IMAGES`), because its object replaces the inherited one whole.
+- **An unreleased locale is `noindex`** (`[locale]/layout.tsx`): it is the
+  English text again under `/de/`, so indexing it would duplicate the site.
+- **The sitemap carries no `lastmod`**: the only date to hand is the
+  build's, which would mark every page changed on every deploy.
+
 ## Localization
 
 Routes live under `src/app/[locale]/`. English is built at `/en/` and hoisted

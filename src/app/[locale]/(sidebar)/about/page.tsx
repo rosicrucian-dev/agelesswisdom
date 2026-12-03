@@ -8,6 +8,7 @@ import { SidebarLayoutContent } from "@/components/sidebar-layout";
 import { getPageContent } from "@/data/pages";
 import { toLocale } from "@/lib/locales";
 import { t } from "@/lib/messages";
+import { localePath, OG_IMAGES } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 
@@ -17,9 +18,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const locale = toLocale((await params).locale);
+  const title = `${t(locale, "about.title")} - ${t(locale, "meta.siteTitle")}`;
+  const description = t(locale, "about.description");
+  const url = localePath(locale, "/about/");
   return {
-    title: `${t(locale, "about.title")} - ${t(locale, "meta.siteTitle")}`,
-    description: t(locale, "about.description"),
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, images: OG_IMAGES },
   };
 }
 

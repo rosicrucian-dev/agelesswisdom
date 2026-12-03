@@ -16,17 +16,18 @@ import {
 } from "@/data/curriculum";
 import type { Section } from "@/data/curriculum-helpers";
 import {
-  VOLUMES,
   volumePath,
   volumePdfUrls,
+  VOLUMES,
   type Volume,
 } from "@/data/volumes";
 import { DEFAULT_LOCALE, toLocale, type Locale } from "@/lib/locales";
 import { t, tf } from "@/lib/messages";
+import { OG_IMAGES } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 
 // A page for each volume the lessons were once printed as (data/volumes.ts):
 // what a search for "Wisdom of Tarot pdf" should find. Which of the course
@@ -90,6 +91,8 @@ export async function generateMetadata({
       description,
       url: pageUrl(locale, volume),
       type: "book",
+      // The page's own openGraph replaces the inherited one, image and all.
+      images: OG_IMAGES,
     },
   };
 }
@@ -143,11 +146,7 @@ export default async function Page({
     [t(locale, "volume.author"), "Paul Foster Case"],
     [
       t(locale, "volume.course"),
-      <Link
-        key="c"
-        href={`/#${sectionUrlSlug(sections[0])}`}
-        className={link}
-      >
+      <Link key="c" href={`/#${sectionUrlSlug(sections[0])}`} className={link}>
         {tf(locale, "volume.courseValue", { part })}
       </Link>,
     ],
