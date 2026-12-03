@@ -2,10 +2,12 @@
 @import "./typography.css";
 
 @theme inline {
-  --font-sans: var(--font-inter);
+  /* Each family falls back to the symbols font for the lessons' signs
+     (src/app/[locale]/layout.tsx). */
+  --font-sans: var(--font-inter), var(--font-symbols);
   --font-sans--font-feature-settings: "cv11";
   /* Serif for the lesson reading column (Literata). */
-  --font-serif: var(--font-literata);
+  --font-serif: var(--font-literata), var(--font-symbols);
   /* Monospace for aligned source tables/diagrams rendered as <pre> blocks
      (Oracle of Tarot). A system stack — no web font needed for these. */
   --font-mono:

@@ -30,18 +30,19 @@ pkill -f "next dev"; rm -rf .next; npm run dev
 
 ## Commands
 
-| Command                    | What it does                                                             |
-| -------------------------- | ------------------------------------------------------------------------ |
-| `npm run typecheck`        | `tsc --noEmit`. The default check; prefer it over a full build.          |
-| `npm run lint`             | ESLint, including the rule that internal links use the locale wrapper.   |
-| `npm test`                 | Node's built-in test runner over `test/*.test.ts`.                       |
-| `npm run format`           | Prettier. CI runs `prettier --check`.                                    |
-| `npm run verify:build`     | A real static build into `.next-verify` without disturbing a dev server. |
-| `npm run build`            | The production build into `out/` (what the Deploy workflow runs).        |
-| `npm run gen:search`       | Rebuild the per-locale search indexes. Runs automatically on `prebuild`. |
-| `npm run gen:translations` | Resync the German files from English (see Localization).                 |
-| `npm run pdf:lessons`      | Typeset one PDF per lesson with headless Chrome into `public/lessons/`.  |
-| `npm run pdf:bundles`      | Merge those PDFs into the downloads on the About page.                   |
+| Command                               | What it does                                                                                                                        |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run typecheck`                   | `tsc --noEmit`. The default check; prefer it over a full build.                                                                     |
+| `npm run lint`                        | ESLint, including the rule that internal links use the locale wrapper.                                                              |
+| `npm test`                            | Node's built-in test runner over `test/*.test.ts`.                                                                                  |
+| `npm run format`                      | Prettier. CI runs `prettier --check`.                                                                                               |
+| `npm run verify:build`                | A real static build into `.next-verify` without disturbing a dev server.                                                            |
+| `npm run build`                       | The production build into `out/` (what the Deploy workflow runs).                                                                   |
+| `npm run gen:search`                  | Rebuild the per-locale search indexes. Runs automatically on `prebuild`.                                                            |
+| `npm run gen:translations`            | Resync the German files from English (see Localization).                                                                            |
+| `npm run pdf:lessons`                 | Typeset one PDF per lesson with headless Chrome into `public/lessons/`.                                                             |
+| `npm run pdf:bundles`                 | Merge those PDFs into the downloads on the About page.                                                                              |
+| `python3 scripts/gen-symbols-font.py` | Recut `src/app/Symbols.woff2`, the lessons' signs (planets, zodiac, alchemical elements, ✡ ⛤) from Noto, after a text gains a sign. |
 
 CI (`.github/workflows/ci.yml`) runs typecheck, lint, format check, tests,
 `pdf:lessons`, and the build on every pull request. Pushes to

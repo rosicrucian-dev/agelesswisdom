@@ -59,6 +59,19 @@ const Literata = localFont({
   ],
 });
 
+// The lessons' signs that Inter and Literata lack: the planets, the
+// zodiac, the alchemical signs of the elements, the Hexagram and
+// Pentagram. Cut from Noto (OFL) by scripts/gen-symbols-font.py and set
+// behind both families (globals.css), so a sign comes from here and not
+// from the reader's system, where it could be an emoji or an empty box.
+// Not preloaded: a browser fetches it (7 KB) only on a page that uses one.
+const Symbols = localFont({
+  variable: "--font-symbols",
+  src: [{ path: "../Symbols.woff2", style: "normal", weight: "100 900" }],
+  preload: false,
+  adjustFontFallback: false,
+});
+
 // Pre-hydration language bounce (ported from ../botatoolbox), emitted
 // only into English pages and only acting on the home page: an
 // installed home-screen app relaunches at start_url, and a brand-new
@@ -110,6 +123,7 @@ export default async function LocaleLayout({
       className={clsx(
         InterVariable.variable,
         Literata.variable,
+        Symbols.variable,
         "scroll-pt-16 font-sans antialiased dark:bg-gray-950",
       )}
     >
