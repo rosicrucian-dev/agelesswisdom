@@ -6,11 +6,9 @@
  *   npm run pdf:lessons -- --html-only   # skip the (slow) Chrome step; preview HTML
  *   npm run pdf:lessons -- section-a/01-the-life-power   # one lesson (by dir/file)
  *
- * Two editions of every lesson, from one stylesheet (PAGE_FORMATS): print, on
- * US Letter, to public/lessons/ (the lesson page's PDF button); and screen, a
- * 6 × 8.5in page with narrow margins for reading on a tablet or computer, to
- * public/lessons-screen/. Only the page changes; the type is the same. The
- * books repository sets its whole books the same two ways (print/book.ts).
+ * The PDF button opens the screen layout at public/lessons/. Print copies
+ * live under public/lessons-print/. Keep public/lessons-screen/ as a copy
+ * of the default for existing bookmarks.
  *
  * Design: restrained "refined handout" — the vendored Literata
  * serif, a compact masthead (section · lesson eyebrow, title, hairline rule),
@@ -19,11 +17,8 @@
  * render.ts, so the book and the lessons stay typographically consistent and a
  * style tweak here is a single edit + regenerate.
  *
- * Reads committed MDX from content/lessons/; writes intermediate HTML to
- * output/print/<edition>/ and the PDF to public/lessons/<section>/<file>.pdf
- * (the path the lesson page checks at build time) and
- * public/lessons-screen/<section>/<file>.pdf. Both are gitignored: the
- * Deploy workflow regenerates the PDFs before every build.
+ * Deployment regenerates both layouts from the lesson sources.
+ * HTML previews go in output/print/.
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
@@ -59,15 +54,15 @@ const GEOMETRY: Record<PageFormat, { size: string; margin: string }> = {
 
 /** Where each edition's PDFs go, a folder per section beneath. */
 export const PDF_DIRS: Record<PageFormat, string> = {
-  print: path.join(ROOT, "public", "lessons"),
-  screen: path.join(ROOT, "public", "lessons-screen"),
+  print: path.join(ROOT, "public", "lessons-print"),
+  screen: path.join(ROOT, "public", "lessons"),
 };
 const HTML_DIRS: Record<PageFormat, string> = {
-  print: path.join(ROOT, "output", "print", "lessons"),
-  screen: path.join(ROOT, "output", "print", "lessons-screen"),
+  print: path.join(ROOT, "output", "print", "lessons-print"),
+  screen: path.join(ROOT, "output", "print", "lessons"),
 };
 
-export function lessonCss(format: PageFormat = "print"): string {
+export function lessonCss(format: PageFormat = "screen"): string {
   const page = GEOMETRY[format];
   return `${fontFaceCss()}
 @page {
@@ -255,7 +250,13 @@ function main() {
         if (!htmlOnly) {
           const pdfDir = path.join(PDF_DIRS[format], dir);
           fs.mkdirSync(pdfDir, { recursive: true });
-          buildPdf(htmlPath, path.join(pdfDir, `${file}.pdf`));
+          const pdfPath = path.join(pdfDir, `${file}.pdf`);
+          buildPdf(htmlPath, pdfPath);
+          if (format === "screen") {
+            const legacy = path.join(ROOT, "public", "lessons-screen", dir);
+            fs.mkdirSync(legacy, { recursive: true });
+            fs.copyFileSync(pdfPath, path.join(legacy, `${file}.pdf`));
+          }
         }
       }
       count++;

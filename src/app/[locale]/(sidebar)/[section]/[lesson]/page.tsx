@@ -7,7 +7,7 @@ import {
 import { CopyAnchor } from "@/components/copy-anchor";
 import { HighlightMatches } from "@/components/highlight-matches";
 import { LessonKeyboardNav } from "@/components/lesson-keyboard-nav";
-import { LessonView, type LessonPdfUrls } from "@/components/lesson-view";
+import { LessonView } from "@/components/lesson-view";
 import { NextPageLink } from "@/components/next-page-link";
 import { RecordLessonVisit } from "@/components/resume-progress";
 import { SidebarLayoutContent } from "@/components/sidebar-layout";
@@ -33,24 +33,14 @@ import { notFound } from "next/navigation";
 import fs from "node:fs";
 import path from "node:path";
 
-/**
- * The typeset PDFs for a lesson, both editions (print and screen), generated
- * by `npm run pdf:lessons` (the Deploy workflow runs it before the build; they
- * are not committed). Presence is checked at build time, so a local build
- * without PDFs simply omits the menu. Plain hrefs don't get the basePath
- * added for them.
- */
-function lessonPdfUrls(
-  sectionId: string,
-  lessonId: string,
-): LessonPdfUrls | null {
+// The deploy builds the PDFs before exporting the site. A local checkout
+// without generated files can still show the lesson without a broken link.
+function lessonPdfUrl(sectionId: string, lessonId: string): string | null {
   const { dir, file } = lessonDiskPath(sectionId, lessonId);
-  const print = `lessons/${dir}/${file}.pdf`;
-  const screen = `lessons-screen/${dir}/${file}.pdf`;
-  const exists = (rel: string) =>
-    fs.existsSync(path.join(process.cwd(), "public", rel));
-  if (!exists(print) || !exists(screen)) return null;
-  return { print: `${BASE_PATH}/${print}`, screen: `${BASE_PATH}/${screen}` };
+  const pdf = `lessons/${dir}/${file}.pdf`;
+  return fs.existsSync(path.join(process.cwd(), "public", pdf))
+    ? `${BASE_PATH}/${pdf}`
+    : null;
 }
 
 export const dynamicParams = false;
@@ -162,7 +152,7 @@ export default async function Page({
         <div className="mx-auto max-w-2xl pt-4 pb-10 sm:pt-6 sm:pb-14">
           <div className="w-full">
             <LessonView
-              pdfUrls={lessonPdfUrls(sectionId, lessonId)}
+              pdfUrl={lessonPdfUrl(sectionId, lessonId)}
               eyebrow={
                 <p className="text-sm/7 font-semibold tracking-widest text-gray-500 uppercase dark:text-gray-400">
                   {lesson.unnumbered

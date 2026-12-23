@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ReactNode } from "react";
 import { Link } from "./src/components/locale-link";
 import { TarotGroups } from "./src/components/tarot-groups";
+import { BASE_PATH } from "./src/lib/site";
 
 function getTextContent(node: ReactNode): string {
   if (typeof node === "string") return node;
@@ -86,11 +87,16 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       // dimensions.
       return <img alt={alt} {...props} />;
     },
+    // Downloads are shared static assets, including on translated pages.
     // Internal cross-references (lesson-to-lesson links) go through the
     // locale-aware Link so a German lesson links within /de/, the basePath is
     // prefixed, and navigation stays client-side.
     a: ({ href = "", children, ...props }) =>
-      href.startsWith("/") ? (
+      href.startsWith("/downloads/") ? (
+        <a href={BASE_PATH + href} {...props}>
+          {children}
+        </a>
+      ) : href.startsWith("/") ? (
         <Link href={href} {...props}>
           {children}
         </Link>

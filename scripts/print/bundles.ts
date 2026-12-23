@@ -1,8 +1,8 @@
 /**
  * Builds the "download everything" archives served from the About page, one
  * per edition of the lessons (lessons.ts):
- *   public/downloads/all-lessons.zip         the print edition (US Letter)
- *   public/downloads/all-lessons-screen.zip  the screen edition
+ *   public/downloads/all-lessons.zip         the screen layout
+ *   public/downloads/all-lessons-print.zip   the US Letter layout
  * each holding every per-lesson PDF of the School's curriculum in that
  * edition, under school-of-ageless-wisdom/sections/. Sections marked
  * `additional` in the curriculum (separately-published material, such as
@@ -35,7 +35,7 @@ const OUT_DIR = path.join(PUBLIC_DIR, "downloads");
 const zipPath = (format: PageFormat) =>
   path.join(
     OUT_DIR,
-    format === "print" ? "all-lessons.zip" : `all-lessons-${format}.zip`,
+    format === "screen" ? "all-lessons.zip" : "all-lessons-print.zip",
   );
 
 type Grouped = { section: Section; lessons: { lesson: Lesson; pdf: string }[] };
@@ -59,17 +59,23 @@ function collectSections(pdfDir: string): Grouped[] {
 
 /** zip of the per-lesson PDFs, staged as
  *    school-of-ageless-wisdom/sections/<section>/NN-title.pdf */
-function buildZip(pdfDir: string, zip: string, core: Grouped[]) {
+function buildZip(zip: string, core: Grouped[]) {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.rmSync(zip, { force: true }); // zip appends to an existing archive otherwise
   const stage = fs.mkdtempSync(path.join(os.tmpdir(), "zip-"));
   try {
     for (const g of core) {
-      fs.cpSync(
-        path.join(pdfDir, g.section.id),
-        path.join(stage, "school-of-ageless-wisdom", "sections", g.section.id),
-        { recursive: true },
+      // Include only current lessons, even in a local tree with older PDFs.
+      const dest = path.join(
+        stage,
+        "school-of-ageless-wisdom",
+        "sections",
+        g.section.id,
       );
+      fs.mkdirSync(dest, { recursive: true });
+      for (const { pdf } of g.lessons) {
+        fs.copyFileSync(pdf, path.join(dest, path.basename(pdf)));
+      }
     }
     execFileSync("zip", ["-r", "-q", "-X", zip, "school-of-ageless-wisdom"], {
       cwd: stage,
@@ -90,7 +96,10 @@ function main() {
         `no lesson PDFs found in ${path.relative(process.cwd(), pdfDir)} — run \`npm run pdf:lessons\` first`,
       );
     }
-    buildZip(pdfDir, zip, core);
+    buildZip(zip, core);
+    if (format === "screen") {
+      fs.copyFileSync(zip, path.join(OUT_DIR, "all-lessons-screen.zip"));
+    }
     console.log(
       `bundled ${lessonTotal} lessons: ${path.relative(process.cwd(), zip)}`,
     );

@@ -43,9 +43,7 @@ jobs:
       - run: npm run pdf:lessons
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
-      # Zip those PDFs into public/downloads/all-lessons.zip (the texts as
-      # whole books are the books repository's releases). Also derived, not
-      # committed. Must run after pdf:lessons.
+      # Package the lesson downloads, including legacy URLs, after pdf:lessons.
       - run: npm run pdf:bundles
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5

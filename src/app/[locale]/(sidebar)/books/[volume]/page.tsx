@@ -15,12 +15,7 @@ import {
   unitLabelOf,
 } from "@/data/curriculum";
 import type { Section } from "@/data/curriculum-helpers";
-import {
-  volumePath,
-  volumePdfUrls,
-  VOLUMES,
-  type Volume,
-} from "@/data/volumes";
+import { volumePath, volumePdfUrl, VOLUMES, type Volume } from "@/data/volumes";
 import { DEFAULT_LOCALE, toLocale, type Locale } from "@/lib/locales";
 import { t, tf } from "@/lib/messages";
 import { OG_IMAGES } from "@/lib/seo";
@@ -31,7 +26,7 @@ import type { ReactNode } from "react";
 
 // A page for each volume the lessons were once printed as (data/volumes.ts):
 // what a search for "Wisdom of Tarot pdf" should find. Which of the course
-// it is, its lessons, and its PDFs, which are the books repository's.
+// it is, its lessons, and its PDF from the books repository.
 
 export const dynamicParams = false;
 
@@ -98,9 +93,8 @@ export async function generateMetadata({
 }
 
 /** schema.org's Book: the volume, under its printed title, as part of the
- *  course, with its two PDFs. */
+ *  course, with its PDF. */
 function structuredData(locale: Locale, volume: Volume, part: string) {
-  const pdfs = volumePdfUrls(volume);
   return {
     "@context": "https://schema.org",
     "@type": "Book",
@@ -111,14 +105,12 @@ function structuredData(locale: Locale, volume: Volume, part: string) {
     isAccessibleForFree: true,
     isPartOf: { "@type": "Book", name: SITE_NAME, url: SITE_URL },
     url: `${SITE_URL}${pageUrl(locale, volume)}`,
-    encoding: [
-      { name: t(locale, "volume.pdfScreen"), contentUrl: pdfs.screen },
-      { name: t(locale, "volume.pdfPrint"), contentUrl: pdfs.print },
-    ].map((pdf) => ({
+    encoding: {
       "@type": "MediaObject",
-      ...pdf,
+      name: "PDF",
+      contentUrl: volumePdfUrl(volume),
       encodingFormat: "application/pdf",
-    })),
+    },
   };
 }
 
@@ -135,7 +127,6 @@ export default async function Page({
   const volume = volumeOf(slug);
   const sections = sectionsOf(locale, volume);
   const part = partName(locale, sections);
-  const pdfs = volumePdfUrls(volume);
   const lessonCount = sections.reduce(
     (n, s) =>
       n + s.lessons.filter((l) => unitLabelOf(s, l) !== "Supplement").length,
@@ -184,15 +175,8 @@ export default async function Page({
         </p>
 
         <p className="mt-6 text-base/7 text-gray-700 dark:text-gray-300">
-          {t(locale, "volume.download")}{" "}
-          <a href={pdfs.screen} className={link}>
-            {t(locale, "volume.pdfScreen")}
-          </a>
-          <span aria-hidden="true" className="mx-2 text-gray-400">
-            ·
-          </span>
-          <a href={pdfs.print} className={link}>
-            {t(locale, "volume.pdfPrint")}
+          <a href={volumePdfUrl(volume)} className={link}>
+            {t(locale, "volume.download")}
           </a>
         </p>
 
